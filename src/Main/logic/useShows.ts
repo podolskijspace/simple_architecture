@@ -16,5 +16,7 @@ export const useShows = (params: {search: string, page: number, genre: string}) 
     queryFn,
     queryKey,
     enabled: params.search.length > 0,
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 };

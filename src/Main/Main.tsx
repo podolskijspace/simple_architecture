@@ -3,14 +3,14 @@ import { Header } from "./Header/Header";
 import { Footer } from "./Footer/Footer";
 import { Search } from "./Search/Search.tsx";
 import { Body } from "./Body/Body.tsx";
-import { usePresenter } from "./usePresenter.ts";
+import { usePresenter } from "./logic";
 
 export const Main = () => {
   const {
     search,
     onSearch,
     hasSearch,
-    filteredData,
+    data,
     genre,
     onPickGenre,
     genres,
@@ -27,7 +27,7 @@ export const Main = () => {
       <Search search={search} onSearch={onSearch} />
       {hasSearch && (
         <Body
-          movies={filteredData}
+          movies={data}
           genre={genre}
           genres={genres}
           isError={isError}
