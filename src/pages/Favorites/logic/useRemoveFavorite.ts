@@ -66,6 +66,7 @@ export const useRemoveFavorite = (
         variant: "success",
         message: `«${movie.show.name}» удалён из избранного.`,
       });
+
       const current = queryClient.getQueryData<FavoritesData>(queryKey);
       if (current?.data.length === 0 && current.hasMore) {
         // DELETE уже выполнен: ошибка загрузки не должна откатывать удаление.
