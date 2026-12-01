@@ -22,6 +22,7 @@ export const useShows = (rawParams: {
     enabled: params.search.length > 0,
     retry: false,
     refetchOnWindowFocus: false,
+    staleTime: 600_000,
   });
 
   return { ...query, queryKey };
