@@ -16,14 +16,16 @@ export const useShows = (rawParams: {
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     return response.json();
   };
-  const query = useQuery<{ data: Movie[]; hasMore: boolean; genres: string[] }>({
-    queryFn,
-    queryKey,
-    enabled: params.search.length > 0,
-    retry: false,
-    refetchOnWindowFocus: false,
-    staleTime: 600_000,
-  });
+  const query = useQuery<{ data: Movie[]; hasMore: boolean; genres: string[] }>(
+    {
+      queryFn,
+      queryKey,
+      enabled: params.search.length > 0,
+      retry: false,
+      refetchOnWindowFocus: false,
+      staleTime: 600_000,
+    },
+  );
 
   return { ...query, queryKey };
 };
