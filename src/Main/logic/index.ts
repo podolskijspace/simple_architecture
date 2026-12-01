@@ -19,8 +19,9 @@ export const usePresenter = () => {
     isLoading,
     isFetching,
     refetch,
+    queryKey,
   } = useShows({ search: debouncedSearch, page, genre });
-  const { notification, onToggleFavorite } = useFavorites(data);
+  const { notification, onToggleFavorite } = useFavorites(data, queryKey);
   const handleRetry = () => {
     refetch();
   };

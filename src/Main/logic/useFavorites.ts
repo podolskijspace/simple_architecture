@@ -1,12 +1,15 @@
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { toggleFavorite } from "./tasks";
 import type { Movie } from "@/types/Movie";
+import { toggleFavorite } from "./tasks";
 import type { useShows } from "./useShows";
 
 type ShowsData = NonNullable<ReturnType<typeof useShows>["data"]>;
 
-export const useFavorites = (data: Movie[]) => {
+export const useFavorites = (
+  data: Movie[],
+  queryKey: ReturnType<typeof useShows>["queryKey"],
+) => {
   const queryClient = useQueryClient();
   const favoriteRequestPending = useRef(false);
   const [notification, setNotification] = useState<{
@@ -14,15 +17,19 @@ export const useFavorites = (data: Movie[]) => {
     variant: "error" | "success";
   } | null>(null);
 
-  const onToggleFavorite = async (id: Movie["show"]["id"], isChecked: boolean) => {
+  const onToggleFavorite = async (
+    id: Movie["show"]["id"],
+    isChecked: boolean,
+  ) => {
     if (favoriteRequestPending.current) return;
     const movie = data.find((item) => item.show.id === id);
     if (!movie) return;
 
     favoriteRequestPending.current = true;
     setNotification(null);
-    const filter = { queryKey: ["shows"] };
-    let snapshots: ReturnType<typeof queryClient.getQueriesData<ShowsData>> = [];
+    const filter = { queryKey, exact: true };
+    let snapshots: ReturnType<typeof queryClient.getQueriesData<ShowsData>> =
+      [];
 
     try {
       await queryClient.cancelQueries(filter);
