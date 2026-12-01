@@ -28,6 +28,7 @@ export const useFavorites = (
     favoriteRequestPending.current = true;
     setNotification(null);
     const filter = { queryKey, exact: true };
+    const currentQueryHash = queryClient.getQueryCache().find(filter)?.queryHash;
     let snapshots: ReturnType<typeof queryClient.getQueriesData<ShowsData>> =
       [];
 
@@ -49,6 +50,11 @@ export const useFavorites = (
       });
 
       await toggleFavorite(movie.show, isChecked);
+      queryClient.removeQueries({
+        queryKey: ["shows"],
+        predicate: (query) => query.queryHash !== currentQueryHash,
+      });
+      await queryClient.invalidateQueries({ queryKey: ["favorites"] });
       setNotification({
         variant: "success",
         message: isChecked
@@ -64,10 +70,6 @@ export const useFavorites = (
         message: "Не удалось изменить избранное. Попробуйте ещё раз.",
       });
     } finally {
-      await Promise.all([
-        queryClient.invalidateQueries(filter),
-        queryClient.invalidateQueries({ queryKey: ["favorites"] }),
-      ]);
       favoriteRequestPending.current = false;
     }
   };
