@@ -25,6 +25,22 @@
     color: #65756b;
     font-size: 12px;
 }
+.left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.link {
+    color: #203c30;
+    text-underline-offset: 4px;
+}
 @media (max-width: 540px) {
     .header {
         padding: 20px 0;
@@ -34,4 +50,8 @@
     .header {
         gap: 12px;
     }
+}
+@media (max-width: 540px) {
+    .header { flex-wrap: wrap; }
+    .tagline { flex-basis: 100%; }
 }

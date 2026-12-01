@@ -1,7 +1,4 @@
-import { Toast } from "@/components/Toast/Toast";
-import styles from "./Main.module.css";
-import { Header } from "./Header/Header";
-import { Footer } from "./Footer/Footer";
+import { Toast } from "@/ui/Toast/Toast";
 import { Search } from "./Search/Search";
 import { Body } from "./Body/Body";
 import { usePresenter } from "./logic";
@@ -25,15 +22,11 @@ export function Main() {
   } = usePresenter();
 
   return (
-    <main className={styles.page}>
-      <Header />
+    <>
       <Search search={search} onSearch={onSearch} />
-      {/*  TODO: переделать, чтобы работало через ф-цию addNotification*/}
+      {/*  TODO: переделать, чтобы работало через ф-цию addNotification */}
       {notification && (
-        <Toast
-          message={notification.message}
-          variant={notification.variant}
-        />
+        <Toast message={notification.message} variant={notification.variant} />
       )}
       {hasSearch && (
         <Body
@@ -49,7 +42,6 @@ export function Main() {
           onShowMore={onShowMore}
         />
       )}
-      <Footer />
-    </main>
+    </>
   );
 }

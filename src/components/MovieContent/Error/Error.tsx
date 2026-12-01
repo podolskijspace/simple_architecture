@@ -1,5 +1,5 @@
 import type { DispatchWithoutAction } from "react";
-import { Button } from "@/components/Button/Button";
+import { Button } from "@/ui/Button/Button.tsx";
 import styles from "./Error.module.css";
 
 interface Props {

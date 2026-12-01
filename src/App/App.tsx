@@ -1,5 +1,5 @@
-import { Main } from "@/Main/Main";
+import { Router } from "@/Router/Router";
 
 export function App() {
-  return <Main />;
+  return <Router />;
 }

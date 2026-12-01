@@ -28,7 +28,9 @@ export const useFavorites = (
     favoriteRequestPending.current = true;
     setNotification(null);
     const filter = { queryKey, exact: true };
-    const currentQueryHash = queryClient.getQueryCache().find(filter)?.queryHash;
+    const currentQueryHash = queryClient
+      .getQueryCache()
+      .find(filter)?.queryHash;
     let snapshots: ReturnType<typeof queryClient.getQueriesData<ShowsData>> =
       [];
 

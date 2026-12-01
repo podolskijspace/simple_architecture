@@ -1,7 +1,7 @@
 import type { DispatchWithoutAction } from "react";
-import type { Movie } from "@/types/Movie";
-import { Button } from "@/components/Button/Button";
-import { MovieItem } from "./MovieItem/MovieItem";
+import type { Movie } from "@/types/Movie.ts";
+import { Button } from "@/ui/Button/Button.tsx";
+import { MovieItem } from "./MovieItem/MovieItem.tsx";
 import styles from "./Movies.module.css";
 
 interface Props {
@@ -10,12 +10,21 @@ interface Props {
   onShowMore: DispatchWithoutAction;
   hasMore: Boolean;
 }
-export function Movies({ movies, onShowMore, hasMore, onToggleFavorite }: Props) {
+export function Movies({
+  movies,
+  onShowMore,
+  hasMore,
+  onToggleFavorite,
+}: Props) {
   return (
     <div>
       <div className={styles.grid}>
         {movies.map(({ show }) => (
-          <MovieItem key={show.id} show={show} onToggleFavorite={onToggleFavorite} />
+          <MovieItem
+            key={show.id}
+            show={show}
+            onToggleFavorite={onToggleFavorite}
+          />
         ))}
       </div>
       {hasMore && (
