@@ -2,6 +2,7 @@ export interface Movie {
   score: number;
   show: {
     id: number;
+    isFavorite?: boolean;
     url: string;
     name: string;
     genres: Movie.Genre[];

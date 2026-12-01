@@ -6,6 +6,7 @@ import { Empty } from "./Empty/Empty";
 import { Movies } from "./Movies/Movies";
 
 interface Props {
+  onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;
   isPending: boolean;
   isError: boolean;
   movies: Movie[];
@@ -21,10 +22,18 @@ export function Content({
   onRetry,
   hasMore,
   onShowMore,
+  onToggleFavorite,
 }: Props) {
   if (isPending) return <Loading />;
   if (isError) return <Error onRetry={onRetry} />;
   if (!movies?.length) return <Empty />;
 
-  return <Movies movies={movies} onShowMore={onShowMore} hasMore={hasMore} />;
+  return (
+    <Movies
+      movies={movies}
+      onShowMore={onShowMore}
+      hasMore={hasMore}
+      onToggleFavorite={onToggleFavorite}
+    />
+  );
 }

@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Movie } from "@/types/Movie";
 
-export const useShows = (params: {
+export const useShows = (rawParams: {
   search: string;
   page: number;
   genre: string;
 }) => {
-  params.search = params.search.trim();
+  const params = { ...rawParams, search: rawParams.search.trim() };
   const queryKey = ["shows", params];
   const queryFn = async ({ signal }) => {
     const response = await fetch(
@@ -16,11 +16,13 @@ export const useShows = (params: {
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     return response.json();
   };
-  return useQuery<{ data: Movie[]; hasMore: boolean; genres: string[] }>({
+  const query = useQuery<{ data: Movie[]; hasMore: boolean; genres: string[] }>({
     queryFn,
     queryKey,
     enabled: params.search.length > 0,
     retry: false,
     refetchOnWindowFocus: false,
   });
+
+  return { ...query, queryKey };
 };

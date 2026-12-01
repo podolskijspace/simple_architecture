@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useShows } from "./useShows";
+import { useFavorites } from "./useFavorites";
 
 export const usePresenter = () => {
   const [page, setPage] = useState(0);
@@ -17,6 +18,7 @@ export const usePresenter = () => {
     isFetching,
     refetch,
   } = useShows({ search: debouncedSearch, page, genre });
+  const { notification, onToggleFavorite } = useFavorites(data);
   const handleRetry = () => {
     refetch();
   };
@@ -36,6 +38,8 @@ export const usePresenter = () => {
   };
 
   return {
+    notification,
+    onToggleFavorite,
     hasMore,
     hasSearch,
     search,

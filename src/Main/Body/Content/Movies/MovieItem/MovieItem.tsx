@@ -2,9 +2,10 @@ import type { Movie } from "@/types/Movie";
 import styles from "./MovieItem.module.css";
 
 interface Props {
+  onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;
   show: Movie["show"];
 }
-export function MovieItem({ show }: Props) {
+export function MovieItem({ show, onToggleFavorite }: Props) {
   return (
     <article className={styles.movie} key={show.id}>
       <a
@@ -49,6 +50,28 @@ export function MovieItem({ show }: Props) {
           <span className={styles.details}>More on TVmaze ↗</span>
         </div>
       </a>
+      <button
+        type="button"
+        className={styles.favoriteButton}
+        aria-label={`Favorite: ${show.name}`}
+        aria-pressed={Boolean(show.isFavorite)}
+        onClick={() => onToggleFavorite(show.id, Boolean(show.isFavorite))}
+        title={show.isFavorite ? "Remove from favorites" : "Add to favorites"}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill={show.isFavorite ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" />
+        </svg>
+      </button>
     </article>
   );
 }

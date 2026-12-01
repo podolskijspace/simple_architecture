@@ -5,6 +5,7 @@ import styles from "./Body.module.css";
 import { Content } from "./Content/Content";
 
 interface Props {
+  onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;
   isPending: boolean;
   isError: boolean;
   movies: Movie[];
@@ -26,6 +27,7 @@ export function Body(props: Props) {
     onPickGenre,
     hasMore,
     onShowMore,
+    onToggleFavorite,
   } = props;
 
   return (
@@ -65,6 +67,7 @@ export function Body(props: Props) {
         isPending={isPending}
         isError={isError}
         movies={movies}
+        onToggleFavorite={onToggleFavorite}
         onRetry={onRetry}
         hasMore={hasMore}
         onShowMore={onShowMore}

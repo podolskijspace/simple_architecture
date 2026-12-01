@@ -1,5 +1,6 @@
 /*TODO: Дублируется стиль*/
 .movie {
+    position: relative;
     min-width: 0;
     overflow: hidden;
     border-radius: 18px;
@@ -99,4 +100,39 @@
     .movieBody {
         padding: 14px;
     }
+}
+.favoriteButton {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffffb3;
+    border-radius: 12px;
+    background: #fffffff0;
+    color: #203c30;
+    box-shadow: 0 2px 8px #203c3026;
+    cursor: pointer;
+}
+.favoriteButton:hover {
+    background: #fff5cf;
+    color: #745a16;
+}
+.favoriteButton:focus-visible {
+    outline: 3px solid #527b62;
+    outline-offset: 3px;
+}
+@media (max-width: 600px) {
+    .favoriteButton {
+        top: 8px;
+        left: 8px;
+    }
+}
+
+.favoriteButton[aria-pressed="true"] {
+    background: #fff5cf;
+    color: #745a16;
 }

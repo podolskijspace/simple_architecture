@@ -1,3 +1,4 @@
+import { Toast } from "@/components/Toast/Toast";
 import styles from "./Main.module.css";
 import { Header } from "./Header/Header";
 import { Footer } from "./Footer/Footer";
@@ -18,6 +19,8 @@ export function Main() {
     isPending,
     handleRetry,
     onShowMore,
+    onToggleFavorite,
+    notification,
     hasMore,
   } = usePresenter();
 
@@ -25,9 +28,17 @@ export function Main() {
     <main className={styles.page}>
       <Header />
       <Search search={search} onSearch={onSearch} />
+      {/*  TODO: переделать, чтобы работало через ф-цию addNotification*/}
+      {notification && (
+        <Toast
+          message={notification.message}
+          variant={notification.variant}
+        />
+      )}
       {hasSearch && (
         <Body
           movies={data}
+          onToggleFavorite={onToggleFavorite}
           genre={genre}
           genres={genres}
           isError={isError}
