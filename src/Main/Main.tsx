@@ -1,11 +1,11 @@
 import styles from "./Main.module.css";
 import { Header } from "./Header/Header";
 import { Footer } from "./Footer/Footer";
-import { Search } from "./Search/Search.tsx";
-import { Body } from "./Body/Body.tsx";
+import { Search } from "./Search/Search";
+import { Body } from "./Body/Body";
 import { usePresenter } from "./logic";
 
-export const Main = () => {
+export function Main() {
   const {
     search,
     onSearch,
@@ -41,4 +41,4 @@ export const Main = () => {
       <Footer />
     </main>
   );
-};
+}

@@ -1,5 +1,5 @@
 import { Main } from "@/Main/Main";
 
-export const App = () => {
+export function App() {
   return <Main />;
-};
+}

@@ -1,6 +1,6 @@
 import styles from "./Header.module.css";
 
-export const Header = () => {
+export function Header() {
   return (
     <header className={styles.header}>
       <a className={styles.brand} href="/">
@@ -9,4 +9,4 @@ export const Header = () => {
       <span className={styles.tagline}>Every story has a beginning. 1</span>
     </header>
   );
-};
+}

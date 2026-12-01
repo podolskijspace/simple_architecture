@@ -1,12 +1,12 @@
-import { Input } from "@/components/Input/Input.tsx";
-import styles from "./Search.module.css";
 import type { Dispatch } from "react";
+import { Input } from "@/components/Input/Input";
+import styles from "./Search.module.css";
 
 interface Props {
   search: string;
   onSearch: Dispatch<string>;
 }
-export const Search = ({ search, onSearch }: Props) => {
+export function Search({ search, onSearch }: Props) {
   return (
     <section className={styles.card} aria-labelledby="search-title">
       <h1 className={styles.title} id="search-title">
@@ -25,4 +25,4 @@ export const Search = ({ search, onSearch }: Props) => {
       />
     </section>
   );
-};
+}

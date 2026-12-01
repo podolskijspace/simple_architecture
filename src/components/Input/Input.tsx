@@ -1,14 +1,14 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import { useId } from "react";
-import styles from "./Input.module.css";
 import classNames from "classnames";
+import styles from "./Input.module.css";
 
 type InputProps = Omit<BaseInput.Props, "className"> & {
   label: string;
   className?: string;
 };
 
-export const Input = ({ label, id, className, ...props }: InputProps) => {
+export function Input({ label, id, className = "", ...props }: InputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
 
@@ -24,4 +24,4 @@ export const Input = ({ label, id, className, ...props }: InputProps) => {
       />
     </div>
   );
-};
+}

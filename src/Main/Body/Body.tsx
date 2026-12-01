@@ -1,11 +1,8 @@
-import { Loading } from "./Loading/Loading";
-import { Error } from "./Error/Error";
-import styles from "./Body.module.css";
-import type { Movie } from "@/types/Movie.ts";
 import type { Dispatch, DispatchWithoutAction } from "react";
-import { Empty } from "./Empty/Empty.tsx";
-import { Movies } from "./Movies/Movies.tsx";
 import classNames from "classnames";
+import type { Movie } from "@/types/Movie";
+import styles from "./Body.module.css";
+import { Content } from "./Content/Content";
 
 interface Props {
   isPending: boolean;
@@ -15,10 +12,10 @@ interface Props {
   genres: Movie.Genre[];
   genre: Movie.Genre;
   onPickGenre: Dispatch<Movie.Genre>;
-  hasMore: Boolean;
+  hasMore: boolean;
   onShowMore: DispatchWithoutAction;
 }
-export const Body = (props: Props) => {
+export function Body(props: Props) {
   const {
     isPending,
     isError,
@@ -64,19 +61,14 @@ export const Body = (props: Props) => {
           ))}
         </div>
       )}
-      {isPending ? (
-        <Loading />
-      ) : isError ? (
-        <Error onRetry={onRetry} />
-      ) : movies?.length ? (
-        <Movies
-          movies={movies}
-          onShowMore={onShowMore}
-          hasMore={hasMore}
-        />
-      ) : (
-        <Empty />
-      )}
+      <Content
+        isPending={isPending}
+        isError={isError}
+        movies={movies}
+        onRetry={onRetry}
+        hasMore={hasMore}
+        onShowMore={onShowMore}
+      />
     </section>
   );
-};
+}
