@@ -48,7 +48,7 @@ export const useFavorites = (
         };
       });
 
-      await toggleFavorite(movie.show, isChecked);
+      await toggleFavorite(movie, isChecked);
       queryClient.removeQueries({
         queryKey: ["shows"],
         predicate: (query) => query.queryHash !== currentQueryHash,

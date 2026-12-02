@@ -1,19 +1,19 @@
 import { useState } from "react";
-import type { Movie } from "~/types/Movie";
 import { useFavoriteMovies } from "./useFavoriteMovies";
 import { useRemoveFavorite } from "./useRemoveFavorite";
 
 export const usePresenter = () => {
   const [page, setPage] = useState(0);
-  const { data, isLoading, isFetching, isError, refetch, queryKey } =
-    useFavoriteMovies(page);
+  const {
+    data: { data = [], hasMore = false } = {},
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    queryKey,
+  } = useFavoriteMovies(page);
   // Сервер возвращает весь накопленный список: страницы не объединяем.
-  const movies: Movie[] = (data?.data ?? []).map((show) => ({
-    score: 0,
-    show: { ...show, isFavorite: true },
-  }));
-  const { onToggleFavorite, isRemoving } = useRemoveFavorite(movies, queryKey);
-  const hasMore = data?.hasMore ?? false;
+  const { onToggleFavorite, isRemoving } = useRemoveFavorite(data, queryKey);
 
   const onShowMore = () => {
     if (!hasMore || isFetching || isRemoving) return;
@@ -24,7 +24,7 @@ export const usePresenter = () => {
   };
 
   return {
-    movies,
+    movies: data,
     hasMore,
     isPending: isLoading || isFetching,
     isError,

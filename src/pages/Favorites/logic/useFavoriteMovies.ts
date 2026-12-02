@@ -10,7 +10,7 @@ export interface FavoritesData {
 
 export const useFavoriteMovies = (page: number) => {
   const queryKey = ["favorites", { page }];
-  const query = useQuery({
+  const query = useQuery<{ data: Movie[]; hasMore: boolean }>({
     queryKey,
     queryFn: ({ signal }) => fetchFavorites(page, signal),
   });

@@ -1,16 +1,16 @@
 import type { Movie } from "~/types/Movie";
 
 export const toggleFavorite = async (
-  show: Movie["show"],
+  movie: Movie,
   isChecked: boolean,
 ): Promise<void> => {
-  const url = `${import.meta.env.VITE_API_URL}favorites${isChecked ? `/${show.id}` : ""}`;
+  const url = `${import.meta.env.VITE_API_URL}favorites${isChecked ? `/${movie.show.id}` : ""}`;
   const options = isChecked
     ? { method: "DELETE" }
     : {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(show),
+        body: JSON.stringify(movie),
       };
 
   const response = await fetch(url, options);

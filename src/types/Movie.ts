@@ -1,6 +1,10 @@
 export interface Movie {
   score: number;
-  show: {
+  show: Movie.Show;
+}
+export namespace Movie {
+  export type Genre = string;
+  export interface Show {
     id: number;
     isFavorite?: boolean;
     url: string;
@@ -10,8 +14,5 @@ export interface Movie {
     language: string | null;
     rating: { average: number | null };
     image: { medium: string; original: string } | null;
-  };
-}
-export namespace Movie {
-  export type Genre = string;
+  }
 }

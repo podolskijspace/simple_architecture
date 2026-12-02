@@ -41,7 +41,7 @@ export const useRemoveFavorite = (
               data: previous.data.filter((show) => show.id !== id),
             },
         );
-        await toggleFavorite(movie.show, true);
+        await toggleFavorite(movie, true);
       } catch {
         snapshots.forEach(([key, previous]) => {
           if (previous) queryClient.setQueryData(key, previous);
