@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Movie } from "~/types/Movie";
+import { fetchFavorites } from "./tasks";
 
 export interface FavoritesData {
   data: Movie["show"][];
@@ -9,19 +10,9 @@ export interface FavoritesData {
 
 export const useFavoriteMovies = (page: number) => {
   const queryKey = ["favorites", { page }];
-  const query = useQuery<FavoritesData>({
+  const query = useQuery({
     queryKey,
-    queryFn: async ({ signal }) => {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}favorites?page=${page}`,
-        { signal },
-      );
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      return response.json();
-    },
-    retry: false,
-    refetchOnWindowFocus: false,
-    staleTime: 600_000,
+    queryFn: ({ signal }) => fetchFavorites(page, signal),
   });
   return { ...query, queryKey };
 };
