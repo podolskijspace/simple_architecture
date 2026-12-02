@@ -1,10 +1,10 @@
-import { NotificationProvider } from "~/components/NotificationProvider/NotificationProvider";
 import { Router } from "~/Router/Router";
+import { Providers } from "./Providers/Providers";
 
 export function App() {
   return (
-    <NotificationProvider>
+    <Providers>
       <Router />
-    </NotificationProvider>
+    </Providers>
   );
 }
