@@ -12,10 +12,7 @@ export const usePresenter = () => {
     score: 0,
     show: { ...show, isFavorite: true },
   }));
-  const { notification, onToggleFavorite, isRemoving } = useRemoveFavorite(
-    movies,
-    queryKey,
-  );
+  const { onToggleFavorite, isRemoving } = useRemoveFavorite(movies, queryKey);
   const hasMore = data?.hasMore ?? false;
 
   const onShowMore = () => {
@@ -34,6 +31,5 @@ export const usePresenter = () => {
     onShowMore,
     onRetry,
     onToggleFavorite,
-    notification,
   };
 };

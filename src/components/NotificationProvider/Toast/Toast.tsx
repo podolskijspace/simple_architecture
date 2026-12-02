@@ -1,34 +1,40 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect } from "react";
 import styles from "./Toast.module.css";
 
 const icons = { error: "!", success: "✓", info: "i" };
 
-interface Props {
+export interface NotificationOptions {
   message: string;
   duration?: number;
-  variant?: "error" | "success" | "info";
+  view?: "error" | "success" | "info";
 }
 
-export function Toast({ message, variant = "info", duration = 5000 }: Props) {
-  const [isOpen, setIsOpen] = useState(true);
+interface Props extends NotificationOptions {
+  id: number;
+  onClose: (id: number) => void;
+}
+
+export function Toast({
+  message,
+  view = "info",
+  duration = 5000,
+  id,
+  onClose,
+}: Props) {
   useEffect(() => {
-    setIsOpen(true);
-    if (!message || duration <= 0) return;
-    const timer = window.setTimeout(() => setIsOpen(false), duration);
+    if (duration <= 0) return;
+    const timer = window.setTimeout(() => onClose(id), duration);
     return () => window.clearTimeout(timer);
-  }, [message, variant, duration]);
+  }, [duration, id, onClose]);
 
-  if (!message || !isOpen) return null;
-
-  return createPortal(
-    <div className={styles.toast} data-variant={variant}>
+  return (
+    <div className={styles.toast} data-view={view}>
       <span className={styles.icon} aria-hidden="true">
-        {icons[variant]}
+        {icons[view]}
       </span>
       <p
         className={styles.message}
-        role={variant === "error" ? "alert" : "status"}
+        role={view === "error" ? "alert" : "status"}
         aria-atomic="true"
       >
         {message}
@@ -36,7 +42,7 @@ export function Toast({ message, variant = "info", duration = 5000 }: Props) {
       <button
         type="button"
         className={styles.close}
-        onClick={() => setIsOpen(false)}
+        onClick={() => onClose(id)}
         aria-label="Закрыть уведомление"
         title="Закрыть уведомление"
       >
@@ -50,7 +56,6 @@ export function Toast({ message, variant = "info", duration = 5000 }: Props) {
           />
         </svg>
       </button>
-    </div>,
-    document.body,
+    </div>
   );
 }

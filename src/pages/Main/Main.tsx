@@ -1,4 +1,3 @@
-import { Toast } from "~/ui/Toast/Toast";
 import { Search } from "./Search/Search";
 import { Body } from "./Body/Body";
 import { usePresenter } from "./logic";
@@ -17,17 +16,12 @@ export function Main() {
     handleRetry,
     onShowMore,
     onToggleFavorite,
-    notification,
     hasMore,
   } = usePresenter();
 
   return (
     <>
       <Search search={search} onSearch={onSearch} />
-      {/*  TODO: переделать, чтобы работало через ф-цию addNotification */}
-      {notification && (
-        <Toast message={notification.message} variant={notification.variant} />
-      )}
       {hasSearch && (
         <Body
           movies={data}

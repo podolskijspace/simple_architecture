@@ -1,3 +1,4 @@
+import { useNotifications } from "~/components/NotificationProvider/NotificationProvider";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Movie } from "~/types/Movie";
@@ -11,10 +12,7 @@ export const useRemoveFavorite = (
   const queryClient = useQueryClient();
   const pending = useRef(false);
   const [isRemoving, setIsRemoving] = useState(false);
-  const [notification, setNotification] = useState<{
-    message: string;
-    variant: "error" | "success";
-  } | null>(null);
+  const { addNotification } = useNotifications();
 
   const onToggleFavorite = async (id: number) => {
     if (pending.current) return;
@@ -23,7 +21,6 @@ export const useRemoveFavorite = (
 
     pending.current = true;
     setIsRemoving(true);
-    setNotification(null);
     const filter = { queryKey, exact: true };
     const currentQueryHash = queryClient
       .getQueryCache()
@@ -49,8 +46,8 @@ export const useRemoveFavorite = (
         snapshots.forEach(([key, previous]) => {
           if (previous) queryClient.setQueryData(key, previous);
         });
-        setNotification({
-          variant: "error",
+        addNotification({
+          view: "error",
           message:
             "Не удалось удалить фильм из избранного. Попробуйте ещё раз.",
         });
@@ -62,8 +59,8 @@ export const useRemoveFavorite = (
         predicate: (query) => query.queryHash !== currentQueryHash,
       });
       queryClient.removeQueries({ queryKey: ["shows"] });
-      setNotification({
-        variant: "success",
+      addNotification({
+        view: "success",
         message: `«${movie.show.name}» удалён из избранного.`,
       });
 
@@ -78,5 +75,5 @@ export const useRemoveFavorite = (
     }
   };
 
-  return { notification, onToggleFavorite, isRemoving };
+  return { onToggleFavorite, isRemoving };
 };

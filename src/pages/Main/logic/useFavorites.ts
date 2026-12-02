@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useNotifications } from "~/components/NotificationProvider/NotificationProvider";
+import { useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Movie } from "~/types/Movie";
 import { toggleFavorite } from "~/tasks";
@@ -12,10 +13,7 @@ export const useFavorites = (
 ) => {
   const queryClient = useQueryClient();
   const favoriteRequestPending = useRef(false);
-  const [notification, setNotification] = useState<{
-    message: string;
-    variant: "error" | "success";
-  } | null>(null);
+  const { addNotification } = useNotifications();
 
   const onToggleFavorite = async (
     id: Movie["show"]["id"],
@@ -26,7 +24,6 @@ export const useFavorites = (
     if (!movie) return;
 
     favoriteRequestPending.current = true;
-    setNotification(null);
     const filter = { queryKey, exact: true };
     const currentQueryHash = queryClient
       .getQueryCache()
@@ -57,8 +54,8 @@ export const useFavorites = (
         predicate: (query) => query.queryHash !== currentQueryHash,
       });
       await queryClient.invalidateQueries({ queryKey: ["favorites"] });
-      setNotification({
-        variant: "success",
+      addNotification({
+        view: "success",
         message: isChecked
           ? `«${movie.show.name}» удалён из избранного.`
           : `«${movie.show.name}» добавлен в избранное.`,
@@ -67,8 +64,8 @@ export const useFavorites = (
       snapshots.forEach(([key, previous]) => {
         if (previous) queryClient.setQueryData(key, previous);
       });
-      setNotification({
-        variant: "error",
+      addNotification({
+        view: "error",
         message: "Не удалось изменить избранное. Попробуйте ещё раз.",
       });
     } finally {
@@ -76,5 +73,5 @@ export const useFavorites = (
     }
   };
 
-  return { notification, onToggleFavorite };
+  return { onToggleFavorite };
 };

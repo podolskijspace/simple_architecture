@@ -1,9 +1,6 @@
 .toast {
   --accent: #527b62;
-  position: fixed;
-  right: max(24px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  z-index: 1000;
+  flex-shrink: 0;
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
@@ -18,10 +15,10 @@
   box-shadow: 0 12px 40px #203c3026;
   animation: appear 180ms ease-out;
 }
-.toast[data-variant="error"] {
+.toast[data-view="error"] {
   --accent: #a63c35;
 }
-.toast[data-variant="success"] {
+.toast[data-view="success"] {
   --accent: #397748;
 }
 .icon {
@@ -65,15 +62,17 @@
   outline-offset: 2px;
 }
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (max-width: 600px) {
-  .toast {
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .toast { animation: none; }
+  .toast {
+    animation: none;
+  }
 }
