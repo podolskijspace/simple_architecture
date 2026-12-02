@@ -3,8 +3,8 @@ import { defineConfig } from "vite";
 import * as path from "node:path";
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/simple_architecture',
+export default defineConfig(({ mode }) => ({
+  base: mode === "development" ? "/" : "/simple_architecture/",
   plugins: [react()],
   resolve: {
     alias: [
@@ -14,4 +14,4 @@ export default defineConfig({
       },
     ],
   },
-});
+}));
