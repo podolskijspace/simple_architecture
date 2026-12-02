@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Toast.module.css";
 
+const icons = { error: "!", success: "✓", info: "i" };
+
 interface Props {
   message: string;
   duration?: number;
@@ -22,7 +24,7 @@ export function Toast({ message, variant = "info", duration = 5000 }: Props) {
   return createPortal(
     <div className={styles.toast} data-variant={variant}>
       <span className={styles.icon} aria-hidden="true">
-        {variant === "error" ? "!" : variant === "success" ? "✓" : "i"}
+        {icons[variant]}
       </span>
       <p
         className={styles.message}

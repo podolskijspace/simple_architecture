@@ -1,1 +1,1 @@
-export { toggleFavorite } from "./toggleFavorite.ts";
+export { toggleFavorite } from "./toggleFavorite";

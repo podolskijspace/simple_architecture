@@ -1,5 +1,5 @@
 import type { Dispatch } from "react";
-import { Input } from "@/ui/Input/Input";
+import { Input } from "~/ui/Input/Input";
 import styles from "./Search.module.css";
 
 interface Props {

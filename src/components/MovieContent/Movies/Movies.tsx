@@ -1,7 +1,7 @@
 import type { DispatchWithoutAction } from "react";
-import type { Movie } from "@/types/Movie.ts";
-import { Button } from "@/ui/Button/Button.tsx";
-import { MovieItem } from "./MovieItem/MovieItem.tsx";
+import type { Movie } from "~/types/Movie";
+import { Button } from "~/ui/Button/Button";
+import { MovieItem } from "./MovieItem/MovieItem";
 import styles from "./Movies.module.css";
 
 interface Props {

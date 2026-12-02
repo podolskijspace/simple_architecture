@@ -1,4 +1,4 @@
-import type { Movie } from "@/types/Movie.ts";
+import type { Movie } from "~/types/Movie";
 
 export const toggleFavorite = async (
   show: Movie["show"],

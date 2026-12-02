@@ -1,4 +1,4 @@
-import { Toast } from "@/ui/Toast/Toast";
+import { Toast } from "~/ui/Toast/Toast";
 import { Search } from "./Search/Search";
 import { Body } from "./Body/Body";
 import { usePresenter } from "./logic";

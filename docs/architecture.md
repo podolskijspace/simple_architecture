@@ -87,7 +87,7 @@ Component/
 
 Локальные компоненты и файлы логики импортируются по относительным путям.
 Общие компоненты импортируются по абсолютным путям, например
-`@/components/MovieContent/MovieContent` и `@/ui/Button/Button`.
+`~/components/MovieContent/MovieContent` и `~/ui/Button/Button`.
 
 Пример: `First` и `Second` используют общий компонент `Shared`.
 

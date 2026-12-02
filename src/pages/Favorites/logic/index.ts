@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Movie } from "@/types/Movie";
+import type { Movie } from "~/types/Movie";
 import { useFavoriteMovies } from "./useFavoriteMovies";
 import { useRemoveFavorite } from "./useRemoveFavorite";
 

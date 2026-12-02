@@ -1,4 +1,4 @@
-import type { Movie } from "@/types/Movie.ts";
+import type { Movie } from "~/types/Movie";
 import styles from "./MovieItem.module.css";
 
 interface Props {

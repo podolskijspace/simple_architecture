@@ -1,7 +1,7 @@
 import type { Dispatch, DispatchWithoutAction } from "react";
 import classNames from "classnames";
-import type { Movie } from "@/types/Movie";
-import { MovieContent } from "@/components/MovieContent/MovieContent";
+import type { Movie } from "~/types/Movie";
+import { MovieContent } from "~/components/MovieContent/MovieContent";
 import styles from "./Body.module.css";
 
 interface Props {

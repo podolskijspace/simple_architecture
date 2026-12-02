@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Main } from "@/pages/Main/Main";
-import { Favorites } from "@/pages/Favorites/Favorites";
+import { Main } from "~/pages/Main/Main";
+import { Favorites } from "~/pages/Favorites/Favorites";
 import { Header } from "./Header/Header";
 import { Footer } from "./Footer/Footer";
 import styles from "./Router.module.css";

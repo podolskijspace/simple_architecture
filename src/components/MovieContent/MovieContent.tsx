@@ -1,9 +1,9 @@
 import type { DispatchWithoutAction } from "react";
-import type { Movie } from "@/types/Movie.ts";
-import { Loading } from "./Loading/Loading.tsx";
-import { Error } from "./Error/Error.tsx";
-import { Empty } from "./Empty/Empty.tsx";
-import { Movies } from "./Movies/Movies.tsx";
+import type { Movie } from "~/types/Movie";
+import { Loading } from "./Loading/Loading";
+import { Error } from "./Error/Error";
+import { Empty } from "./Empty/Empty";
+import { Movies } from "./Movies/Movies";
 
 interface Props {
   onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;

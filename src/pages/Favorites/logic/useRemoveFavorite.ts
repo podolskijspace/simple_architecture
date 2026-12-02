@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Movie } from "@/types/Movie";
-import { toggleFavorite } from "@/tasks";
+import type { Movie } from "~/types/Movie";
+import { toggleFavorite } from "~/tasks";
 import type { FavoritesData, useFavoriteMovies } from "./useFavoriteMovies";
 
 export const useRemoveFavorite = (

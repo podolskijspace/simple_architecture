@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: [
       {
-        find: /^@\//,
+        find: /^~\//,
         replacement: `${path.resolve(import.meta.dirname, "src")}/`,
       },
     ],
