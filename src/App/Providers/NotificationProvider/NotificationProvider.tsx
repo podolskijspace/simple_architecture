@@ -6,6 +6,7 @@ import styles from "./NotificationProvider.module.css";
 
 export function NotificationProvider({ children }: { children: ReactNode }) {
   const notifications = useNotificationStore((state) => state.notifications);
+
   const removeNotification = useNotificationStore(
     (state) => state.removeNotification,
   );
