@@ -21,59 +21,42 @@ export const useRemoveFavorite = (
 
     pending.current = true;
     setIsRemoving(true);
-    const filter = { queryKey, exact: true };
-    const currentQueryHash = queryClient
-      .getQueryCache()
-      .find(filter)?.queryHash;
-    let snapshots: ReturnType<
-      typeof queryClient.getQueriesData<FavoritesData>
-    > = [];
+    let previous: FavoritesData | undefined;
 
     try {
-      try {
-        await queryClient.cancelQueries(filter);
-        snapshots = queryClient.getQueriesData<FavoritesData>(filter);
-        queryClient.setQueriesData<FavoritesData>(
-          filter,
-          (previous) =>
-            previous && {
-              ...previous,
-              data: previous.data.filter((show) => show.id !== id),
-            },
-        );
-        await toggleFavorite(movie, true);
-      } catch {
-        snapshots.forEach(([key, previous]) => {
-          if (previous) queryClient.setQueryData(key, previous);
-        });
-        addNotification({
-          view: "error",
-          message:
-            "Не удалось удалить фильм из избранного. Попробуйте ещё раз.",
-        });
-        return;
-      }
-
-      queryClient.removeQueries({
-        queryKey: ["favorites"],
-        predicate: (query) => query.queryHash !== currentQueryHash,
-      });
-      queryClient.removeQueries({ queryKey: ["shows"] });
+      await queryClient.cancelQueries({ queryKey, exact: true });
+      previous = queryClient.getQueryData<FavoritesData>(queryKey);
+      queryClient.setQueryData<FavoritesData>(
+        queryKey,
+        (current) =>
+          current && {
+            ...current,
+            data: current.data.map((item) =>
+              item.show.id === id
+                ? { ...item, show: { ...item.show, isFavorite: false } }
+                : item,
+            ),
+          },
+      );
+      await toggleFavorite(movie, true);
       addNotification({
         view: "success",
         message: `«${movie.show.name}» удалён из избранного.`,
       });
-
-      const current = queryClient.getQueryData<FavoritesData>(queryKey);
-      if (current?.data.length === 0 && current.hasMore) {
-        // DELETE уже выполнен: ошибка загрузки не должна откатывать удаление.
-        await queryClient.invalidateQueries(filter);
-      }
+    } catch {
+      if (previous) queryClient.setQueryData(queryKey, previous);
+      addNotification({
+        view: "error",
+        message: "Не удалось удалить фильм из избранного. Попробуйте ещё раз.",
+      });
     } finally {
       pending.current = false;
       setIsRemoving(false);
     }
   };
 
-  return { onToggleFavorite, isRemoving };
+  return {
+    onToggleFavorite,
+    isRemoving,
+  };
 };

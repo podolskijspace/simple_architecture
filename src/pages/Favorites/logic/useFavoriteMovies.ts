@@ -3,14 +3,13 @@ import type { Movie } from "~/types/Movie";
 import { fetchFavorites } from "./tasks";
 
 export interface FavoritesData {
-  data: Movie["show"][];
+  data: Movie[];
   hasMore: boolean;
-  page: string;
 }
 
 export const useFavoriteMovies = (page: number) => {
   const queryKey = ["favorites", { page }];
-  const query = useQuery<{ data: Movie[]; hasMore: boolean }>({
+  const query = useQuery<FavoritesData>({
     queryKey,
     queryFn: ({ signal }) => fetchFavorites(page, signal),
   });
