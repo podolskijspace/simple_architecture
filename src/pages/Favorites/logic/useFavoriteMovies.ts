@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Movie } from "~/types/Movie";
+import type { Movie } from "~/types/movie";
 import { fetchFavorites } from "./tasks";
 
 export interface FavoritesData {

@@ -3,7 +3,7 @@ type Params = {
   page: number;
   genre: string;
 };
-export const fetchShows = async (params: Params, signal: AbortSignal) => {
+export const fetchShows = async (params: Params, signal?: AbortSignal) => {
   const { search, genre, page } = params;
   const response = await fetch(
     `${import.meta.env.VITE_API_URL}shows?q=${search}&page=${page}&genre=${genre}`,

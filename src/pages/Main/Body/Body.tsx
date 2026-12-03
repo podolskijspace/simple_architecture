@@ -1,11 +1,11 @@
 import type { Dispatch, DispatchWithoutAction } from "react";
 import classNames from "classnames";
-import type { Movie } from "~/types/Movie";
+import type { Movie } from "~/types/movie";
 import { MovieContent } from "~/components/MovieContent/MovieContent";
 import styles from "./Body.module.css";
 
 interface Props {
-  onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;
+  onToggleFavorite: (movie: Movie, isChecked: boolean) => void;
   isPending: boolean;
   isError: boolean;
   movies: Movie[];

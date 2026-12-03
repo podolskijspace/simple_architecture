@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Movie } from "~/types/Movie";
+import type { Movie } from "~/types/movie";
 import { fetchShows } from "./tasks";
 
 export const useShows = (rawParams: {
@@ -9,13 +9,15 @@ export const useShows = (rawParams: {
 }) => {
   const params = { ...rawParams, search: rawParams.search.trim() };
   const queryKey = ["shows", params];
-  const query = useQuery<{ data: Movie[]; hasMore: boolean; genres: string[] }>(
-    {
-      queryFn: ({ signal }) => fetchShows(params, signal),
-      queryKey,
-      enabled: params.search.length > 0,
-    },
-  );
+  const query = useQuery<{
+    data: Movie[];
+    hasMore: boolean;
+    genres: string[];
+  }>({
+    queryFn: ({ signal }) => fetchShows(params, signal),
+    queryKey,
+    enabled: params.search.length > 0,
+  });
 
   return { ...query, queryKey };
 };

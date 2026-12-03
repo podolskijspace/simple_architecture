@@ -1,11 +1,12 @@
-import type { Movie } from "~/types/Movie";
+import type { Movie } from "~/types/movie";
 import styles from "./MovieItem.module.css";
 
 interface Props {
-  onToggleFavorite: (id: Movie["show"]["id"], isChecked: boolean) => void;
-  show: Movie["show"];
+  onToggleFavorite: (movie: Movie, isChecked: boolean) => void;
+  movie: Movie;
 }
-export function MovieItem({ show, onToggleFavorite }: Props) {
+export function MovieItem({ movie, onToggleFavorite }: Props) {
+  const { show } = movie;
   return (
     <article className={styles.movie} key={show.id}>
       <a
@@ -55,7 +56,7 @@ export function MovieItem({ show, onToggleFavorite }: Props) {
         className={styles.favoriteButton}
         aria-label={`Favorite: ${show.name}`}
         aria-pressed={Boolean(show.isFavorite)}
-        onClick={() => onToggleFavorite(show.id, Boolean(show.isFavorite))}
+        onClick={() => onToggleFavorite(movie, Boolean(show.isFavorite))}
         title={show.isFavorite ? "Remove from favorites" : "Add to favorites"}
       >
         <svg

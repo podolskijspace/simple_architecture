@@ -1,16 +1,10 @@
 import { useEffect } from "react";
+import type { Notification } from "~/types/notification";
 import styles from "./Toast.module.css";
 
 const icons = { error: "!", success: "✓", info: "i" };
 
-export interface NotificationOptions {
-  message: string;
-  duration?: number;
-  view?: "error" | "success" | "info";
-}
-
-interface Props extends NotificationOptions {
-  id: number;
+interface Props extends Notification {
   onClose: (id: number) => void;
 }
 

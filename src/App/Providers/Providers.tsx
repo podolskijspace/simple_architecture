@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { NotificationProvider } from "~/components/NotificationProvider/NotificationProvider";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    mutations: { retry: false },
-    queries: { refetchOnWindowFocus: false },
-  },
-});
+import { QueryClientProvider } from "@tanstack/react-query";
+import { NotificationProvider } from "~/App/Providers/NotificationProvider/NotificationProvider";
+import { queryClient } from "~/stores/queryStore";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (

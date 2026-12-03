@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { useFavorites } from "./useFavorites";
 import { useFavoriteMovies } from "./useFavoriteMovies";
-import { useRemoveFavorite } from "./useRemoveFavorite";
 
 export const usePresenter = () => {
   const [page, setPage] = useState(0);
@@ -12,11 +12,10 @@ export const usePresenter = () => {
     refetch,
     queryKey,
   } = useFavoriteMovies(page);
-  // Сервер возвращает весь накопленный список: страницы не объединяем.
-  const { onToggleFavorite, isRemoving } = useRemoveFavorite(data, queryKey);
+  const { onToggleFavorite } = useFavorites(queryKey);
 
   const onShowMore = () => {
-    if (!hasMore || isFetching || isRemoving) return;
+    if (!hasMore || isFetching) return;
     setPage((value) => value + 1);
   };
   const onRetry = () => {

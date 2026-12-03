@@ -1,5 +1,7 @@
-import type { Movie } from "~/types/Movie";
+import type { Movie } from "~/types/movie";
+import { useNotificationStore } from "~/stores/notificationStore";
 
+const { addNotification } = useNotificationStore.getState();
 export const toggleFavorite = async (
   movie: Movie,
   isChecked: boolean,
@@ -16,6 +18,15 @@ export const toggleFavorite = async (
   const response = await fetch(url, options);
 
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    addNotification({
+      view: "error",
+      message: "Не удалось изменить избранное. Попробуйте ещё раз.",
+    });
   }
+  addNotification({
+    view: "success",
+    message: isChecked
+      ? `«${movie.show.name}» удалён из избранного.`
+      : `«${movie.show.name}» добавлен в избранное.`,
+  });
 };
